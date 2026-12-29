@@ -24,13 +24,13 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Cache Selene binary
         id: cache-selene
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /usr/local/bin/selene
           key: selene-${{ runner.os }}-0.33.0
@@ -78,7 +78,7 @@ jobs:
 
       - name: Upload lint report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lint-report
           path: lint_output.txt
@@ -94,7 +94,7 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Scan for hardcoded secrets / API keys
         run: |
@@ -134,13 +134,13 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Cache Rojo binary
         id: cache-rojo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /usr/local/bin/rojo
           key: rojo-${{ runner.os }}-latest
@@ -161,7 +161,7 @@ jobs:
           echo "📦 Size: $(du -sh roblox-procedural-worlds-${{ github.ref_name }}.rbxm | cut -f1)" >> $GITHUB_STEP_SUMMARY
 
       - name: Upload .rbxm artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rbxm-package
           path: roblox-procedural-worlds-${{ github.ref_name }}.rbxm
@@ -180,12 +180,12 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Download .rbxm artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: rbxm-package
 
@@ -203,7 +203,7 @@ jobs:
           echo "EOF" >> $GITHUB_OUTPUT
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: "🚀 Release ${{ github.ref_name }}"
           body: |
