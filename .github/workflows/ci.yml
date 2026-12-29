@@ -27,17 +27,19 @@ jobs:
           import json, jsonschema, glob, sys
           schema = {
             "type": "object",
-            "required": ["seed", "worldSize", "maxHeight", "waterLevel", "biomes"],
+            "required": ["seed", "maxHeight", "waterLevel", "biomes"],
             "properties": {
               "seed":        {"type": "number"},
               "worldSize":   {"type": "number", "minimum": 64, "maximum": 512},
               "maxHeight":   {"type": "number", "minimum": 10},
               "waterLevel":  {"type": "number", "minimum": 1},
+              "chunkSize":   {"type": "number", "minimum": 16, "maximum": 512},
+              "renderDistance": {"type": "number", "minimum": 1, "maximum": 32},
               "noiseScale":  {"type": "number"},
               "rivers":      {"type": "number", "minimum": 0},
               "riverDepth":  {"type": "number", "minimum": 1},
               "dungeonRooms":{"type": "number", "minimum": 0},
-              "structures":  {"type": "number", "minimum": 0},
+              "structures":  {"anyOf": [{"type": "number", "minimum": 0}, {"type": "object"}]},
               "propDensity": {"type": "number"},
               "biomes":      {"type": "array", "items": {"type": "string"}}
             }
