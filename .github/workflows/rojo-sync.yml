@@ -30,7 +30,7 @@ jobs:
 
       - name: Cache Selene binary
         id: cache-selene
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /usr/local/bin/selene
           key: selene-${{ runner.os }}-latest
@@ -139,7 +139,7 @@ jobs:
 
       - name: Cache Rojo binary
         id: cache-rojo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /usr/local/bin/rojo
           key: rojo-${{ runner.os }}-latest
